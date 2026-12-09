@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Aryzam // CyberPixel 2077 Portfolio</title>
+  <meta
+    name="description"
+    content="Retro pixel-art & Cyberpunk 2077 portfolio for Muhammad Aryzam — Graphic Designer, Game Developer, and Game Enthusiast."
+  />
+
+  <!-- Retro Pixel & Cyber Terminal Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&family=Silkscreen:wght@400;700&family=VT323&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="src/styles/tokens.css" />
+  <link rel="stylesheet" href="src/styles/cyberpixel.css" />
+</head>
+<body class="crt-enabled">
+
+  <!-- TOP CYBERDECK HUD BAR -->
+  <header class="hud-bar">
+    <div class="hud-inner">
+      <a class="hud-brand" href="#start">
+        <span class="hud-dot" aria-hidden="true"></span>
+        <span>ARYZAM.EXE</span>
+      </a>
+
+      <nav class="hud-nav" aria-label="Primary navigation">
+        <a class="hud-link active" href="#about">[01] BIO</a>
+        <a class="hud-link" href="#video">[02] REEL</a>
+        <a class="hud-link" href="#skills">[03] LOADOUT</a>
+        <a class="hud-link" href="#experience">[04] GIGS</a>
+        <a class="hud-link" href="#education">[05] EDU</a>
+        <a class="hud-link" href="#projects">[06] ROMS</a>
+        <a class="hud-link" href="#contact">[07] JACK_IN</a>
+      </nav>
+
+      <div class="hud-controls">
+        <button id="toggle-crt" class="hud-toggle is-on" type="button" title="Toggle CRT scanlines">
+          CRT:ON
+        </button>
+        <button id="toggle-sfx" class="hud-toggle" type="button" title="Toggle 8-bit SFX">
+          SFX:OFF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / START SCREEN -->
+    <section id="start" class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="boot-line">&gt; NEURAL_LINK_ESTABLISHED // V2.077</div>
+          <h1 class="hero-name">MUHAMMAD ARYZAM</h1>
+
+          <div id="hero-roles" class="hero-roles"></div>
+
+          <p class="hero-lead">
+            Former Artificial Intelligence student at UiTM Shah Alam building hand-crafted games
+            pixel-by-pixel from scratch—zero AI shortcuts, pure human soul.
+          </p>
+
+          <div class="hero-meta-row">
+            <span><strong>SECTOR:</strong> Greater Johor Bahru, MY</span>
+            <span><strong>STACK:</strong> C++ · Python · JavaScript</span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="pixel-btn" href="#video">[ WATCH_DEV_STORY ]</a>
+            <a class="pixel-btn pixel-btn--cyan" href="#projects">[ VIEW_CARTRIDGES ]</a>
+            <a class="pixel-btn pixel-btn--ghost" href="#contact">[ JACK_IN ]</a>
+          </div>
+        </div>
+
+        <aside class="dossier-card" aria-label="Netrunner Dossier">
+          <div class="dossier-top">
+            <span>CITIZEN_ID // JOHOR_SECTOR</span>
+            <span>CLEARANCE: PUBLIC</span>
+          </div>
+          <div class="avatar-frame">
+            <img id="hero-avatar" class="pixel-img" src="assets/images/netrunner-avatar.jpg" alt="Muhammad Aryzam pixel avatar" />
+            <span class="avatar-corner-tag">PIXEL_SPRITE // 16-BIT</span>
+          </div>
+          <div id="hero-redacted" class="redacted-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01 // ABOUT & MANIFESTO -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-code">MODULE 01 // ABOUT.DAT</span>
+            <h2 class="section-title">NETRUNNER MANIFESTO</h2>
+          </div>
+          <span class="section-tag">HAND-CRAFTED ETHOS</span>
+        </div>
+
+        <div class="manifesto-grid">
+          <div id="about-body" class="pixel-panel pixel-panel--yellow manifesto-body"></div>
+          <div id="about-stats" class="pixel-panel pixel-panel--cyan stat-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // BRIEF VIDEO ABOUT MYSELF -->
+    <section id="video" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-code">MODULE 02 // HOLO_REEL.MP4</span>
+            <h2 class="section-title">DEV TRANSMISSION: MY STORY</h2>
+          </div>
+          <span class="section-tag">9:16 HOLO-FEED</span>
+        </div>
+
+        <div class="pixel-panel pixel-panel--cyan video-layout">
+          <div class="holo-player-frame">
+            <div class="holo-player-header">
+              <span>S1_ORIGIN_STORY.MP4</span>
+              <span class="rec-badge">
+                <span class="rec-dot" aria-hidden="true"></span>
+                FEED
+              </span>
+            </div>
+
+            <div class="holo-video-wrap">
+              <video
+                id="story-video"
+                controls
+                playsinline
+                preload="metadata"
+              >
+                Your browser does not support embedded MP4 video.
+              </video>
+            </div>
+
+            <div class="holo-controls">
+              <button id="btn-video-play" class="holo-ctrl-btn" type="button">[ PLAY ]</button>
+              <button id="btn-video-mute" class="holo-ctrl-btn" type="button">[ MUTE ]</button>
+              <button id="btn-video-restart" class="holo-ctrl-btn" type="button">[ REWIND ]</button>
+            </div>
+          </div>
+
+          <div class="video-brief">
+            <h3>WHY I BUILD GAMES WITHOUT AI TOOLS</h3>
+            <p id="video-caption"></p>
+            <ul id="video-highlights" class="pixel-checklist"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // SKILLS & CYBERWARE LOADOUT -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-code">MODULE 03 // LOADOUT.SYS</span>
+            <h2 class="section-title">CYBERWARE &amp; SKILL MATRIX</h2>
+          </div>
+          <span class="section-tag">CODE + CREATIVE</span>
+        </div>
+
+        <div class="skills-grid">
+          <div class="pixel-panel pixel-panel--cyan">
+            <h3 class="skill-group-title">
+              <span>CODE &amp; DATA SYSTEMS</span>
+              <span>[06]</span>
+            </h3>
+            <div id="skills-code" class="skill-list"></div>
+          </div>
+
+          <div class="pixel-panel pixel-panel--yellow">
+            <h3 class="skill-group-title">
+              <span>CREATIVE &amp; OPERATIONS</span>
+              <span>[04]</span>
+            </h3>
+            <div id="skills-creative" class="skill-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // WORK EXPERIENCE (GIG LOG) -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-code">MODULE 04 // EXPERIENCE.LOG</span>
+            <h2 class="section-title">NIGHT CITY GIG LOG</h2>
+          </div>
+          <span class="section-tag">FIELD HISTORY</span>
+        </div>
+
+        <div id="experience-list" class="gig-list"></div>
+      </div>
+    </section>
+
+    <!-- 05 // EDUCATION -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-code">MODULE 05 // EDUCATION.DB</span>
+            <h2 class="section-title">NEURAL TRAINING // UiTM</h2>
+          </div>
+          <span class="section-tag">ACADEMIC ARCHIVE</span>
+        </div>
+
+        <div id="education-list" class="edu-grid"></div>
+      </div>
+    </section>
+
+    <!-- 06 // PROJECTS / CARTRIDGE BAY -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-code">MODULE 06 // PROJECTS.ROM</span>
+            <h2 class="section-title">CARTRIDGE BAY</h2>
+          </div>
+          <span class="section-tag">PLACEHOLDER READY</span>
+        </div>
+
+        <div id="projects-list" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 07 // CONTACT & PRIVACY SHIELD -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-code">MODULE 07 // CONTACT.NET</span>
+            <h2 class="section-title">JACK IN // DIRECT COMMS</h2>
+          </div>
+          <span class="section-tag">OPEN CHANNEL</span>
+        </div>
+
+        <div class="contact-grid">
+          <div class="pixel-panel pixel-panel--cyan">
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">EMAIL // DIRECT UPLINK</span>
+                <a class="contact-val" href="mailto:aryzamayie10@gmail.com">aryzamayie10@gmail.com</a>
+              </div>
+              <button id="btn-copy-email" class="pixel-btn" type="button">[ COPY ]</button>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">LINKEDIN // PROFESSIONAL NET</span>
+                <a
+                  class="contact-val"
+                  href="https://www.linkedin.com/in/aryzamnazri"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  www.linkedin.com/in/aryzamnazri
+                </a>
+              </div>
+              <button id="btn-copy-linkedin" class="pixel-btn pixel-btn--cyan" type="button">[ COPY ]</button>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">BASE SECTOR</span>
+                <span class="contact-val">Greater Johor Bahru, Malaysia</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="privacy-box" aria-label="Redacted Sensitive Information">
+            <h3>SECURITY PROTOCOL // SENSITIVE DATA CENSORED</h3>
+            <p>
+              Personal identifiers have been scrubbed from source code and public display to protect
+              privacy on the open net.
+            </p>
+            <div id="contact-redacted" class="redacted-list"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>MUHAMMAD ARYZAM</strong> // HAND-CRAFTED CYBERPIXEL PORTFOLIO · BUILT WITHOUT AI GAME-GEN SHORTCUTS
+    </div>
+  </footer>
+
+  <div id="arcade-modal" class="arcade-modal" hidden role="dialog" aria-modal="true" aria-labelledby="arcade-modal-title">
+    <div class="arcade-dialog pixel-panel pixel-panel--cyan">
+      <div class="arcade-header">
+        <span id="arcade-modal-title" class="arcade-title">CYBERDECK ARCADE // ROM_EXEC</span>
+        <div class="arcade-header-actions">
+          <button id="btn-arcade-fullscreen" class="hud-toggle" type="button">[ FULLSCREEN ]</button>
+          <button id="btn-arcade-close" class="hud-toggle is-on" type="button">[ CLOSE ]</button>
+        </div>
+      </div>
+      <div class="arcade-stage">
+        <iframe
+          id="arcade-frame"
+          class="arcade-iframe"
+          title="Playable Game Frame"
+          allow="fullscreen; autoplay; gamepad"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="src/data.js"></script>
+  <script defer src="src/sfx.js"></script>
+  <script defer src="src/main.js"></script>
+</body>
+</html>

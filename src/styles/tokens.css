@@ -1,0 +1,43 @@
+/* ==========================================================================
+   CYBERPIXEL 2077 — DESIGN TOKENS
+   Retro 16-bit Pixel Art × Night City HUD Palette
+   ========================================================================== */
+
+:root {
+  /* Core Night City Surfaces */
+  --cp-void: #07080d;
+  --cp-bg: #0b0d15;
+  --cp-panel: #111522;
+  --cp-panel-elevated: #171c2e;
+  --cp-panel-dark: #090b12;
+
+  /* Cyberpunk 2077 Signature Accents */
+  --cp-yellow: #fcee0a;
+  --cp-yellow-dim: #b8ad06;
+  --cp-cyan: #00f0ff;
+  --cp-cyan-dim: #008b99;
+  --cp-crimson: #ff003c;
+  --cp-crimson-dim: #990024;
+  --cp-green: #39ff14;
+  --cp-purple: #b829ff;
+
+  /* Text Hierarchy */
+  --cp-text: #e8eef7;
+  --cp-text-muted: #9aa7bd;
+  --cp-text-dim: #5e6a82;
+  --cp-text-dark: #07080d;
+
+  /* Pixel Borders & Grid */
+  --cp-border: #2a334d;
+  --cp-pixel-unit: 4px;
+
+  /* Typography */
+  --font-pixel-display: 'Press Start 2P', monospace;
+  --font-pixel-ui: 'Silkscreen', monospace;
+  --font-mono-body: 'VT323', monospace;
+  --font-tech-body: 'Share Tech Mono', monospace;
+
+  /* Layout */
+  --container-max: 1120px;
+  --hud-height: 64px;
+}

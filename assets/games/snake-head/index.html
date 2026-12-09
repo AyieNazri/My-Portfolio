@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <!-- Custom PreHead code is injected here -->
+    
+
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name ="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta charset="utf-8"/>
+
+        <!-- Builtin injector for disabling cache -->
+        <meta http-equiv="pragma" content="no-cache"/>
+
+        <!-- Set the title bar of the page -->
+        <title>Snake-Head</title>
+
+        <!-- Custom PreStyle code is injected here -->
+        
+
+        <!-- Set the background colour of the document -->
+        <style>
+            html, body {
+                width: 100%;
+                height: 100%;
+                background: #07080d;
+                color: #cccccc;
+                margin: 0px;
+                padding: 0px;
+                border: 0px;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            div.gm4html5_div_class {
+                width: 100%;
+                height: 100%;
+                margin: 0px;
+                padding: 0px;
+                border: 0px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            canvas {
+                width: min(100vw, 100vh) !important;
+                height: min(100vw, 100vh) !important;
+                image-rendering: pixelated;
+                image-rendering: crisp-edges;
+                -webkit-interpolation-mode: nearest-neighbor;
+                -ms-touch-action: none;
+                touch-action: none;
+                margin: 0px;
+                padding: 0px;
+                border: 0px;
+                display: block;
+            }
+            :-webkit-full-screen #canvas {
+                width: min(100vw, 100vh) !important;
+                height: min(100vw, 100vh) !important;
+            }
+            :-webkit-full-screen {
+                width: 100%;
+                height: 100%;
+            }
+            
+            /* Custom Runner Styles */
+            div.gm4html5_div_class {
+                margin: 0px;
+                padding: 0px;
+                border: 0px;
+            }
+            div.gm4html5_login {
+                padding: 20px;
+                position: absolute;
+                border: solid 2px #000000;
+                background-color: #404040;
+                color:#00ff00;
+                border-radius: 15px;
+                box-shadow: #101010 20px 20px 40px;
+            }
+            div.gm4html5_cancel_button {
+                float: right;
+            }
+            div.gm4html5_login_button {
+                float: left;
+            }
+            div.gm4html5_login_header {
+                text-align: center;
+            }
+            /* END - Custom Runner Styles */
+            
+        </style>
+
+        <!-- Custom PostStyle code is injected here -->
+        
+
+        <!-- Builtin injector for injecting flurry analytics code -->
+        
+    </head>
+
+    <!-- Custom PostHead code is injected here -->
+    
+
+    <!-- Custom PreBody code is injected here -->
+    
+
+    <body>
+        <!-- Custom BodyStart code is injected here -->
+        
+
+        <div class="gm4html5_div_class" id="gm4html5_div_id">
+            
+            <!-- Builtin injector for splash screen -->
+            
+
+            <!-- Custom PreCanvas code is injected here -->
+            
+
+            <!-- Create the canvas element the game draws to -->
+            <canvas id="canvas" width="800" height="800" >
+                
+                <p>Your browser doesn't support HTML5 canvas.</p>
+            </canvas>
+            
+            <!-- Custom PostCanvas code is injected here -->
+            
+        </div>
+
+        <!-- Pause/Resume & Audio Bridge for CyberPixel Portfolio -->
+        <script>
+            (function () {
+                var cyberPaused = false;
+                var pendingFrames = [];
+                var audioContexts = [];
+                var nativeRAF = window.requestAnimationFrame.bind(window);
+
+                if (window.AudioContext) {
+                    var OrigAC = window.AudioContext;
+                    window.AudioContext = function () {
+                        var ctx = new OrigAC();
+                        audioContexts.push(ctx);
+                        return ctx;
+                    };
+                    window.AudioContext.prototype = OrigAC.prototype;
+                }
+                if (window.webkitAudioContext) {
+                    var OrigWAC = window.webkitAudioContext;
+                    window.webkitAudioContext = function () {
+                        var ctx = new OrigWAC();
+                        audioContexts.push(ctx);
+                        return ctx;
+                    };
+                    window.webkitAudioContext.prototype = OrigWAC.prototype;
+                }
+
+                window.requestAnimationFrame = function (cb) {
+                    if (!cyberPaused) {
+                        return nativeRAF(cb);
+                    }
+                    pendingFrames.push(cb);
+                    return 0;
+                };
+
+                function setPaused(nextPaused) {
+                    cyberPaused = Boolean(nextPaused);
+                    audioContexts.forEach(function (ctx) {
+                        try {
+                            if (cyberPaused && ctx.state === 'running') {
+                                ctx.suspend();
+                            } else if (!cyberPaused && ctx.state === 'suspended') {
+                                ctx.resume();
+                            }
+                        } catch (e) {}
+                    });
+                    if (!cyberPaused && pendingFrames.length) {
+                        var queued = pendingFrames.splice(0, pendingFrames.length);
+                        queued.forEach(function (cb) {
+                            nativeRAF(cb);
+                        });
+                    }
+                }
+
+                window.addEventListener('message', function (ev) {
+                    if (!ev || !ev.data) return;
+                    if (ev.data.type === 'CYBER_PAUSE') {
+                        setPaused(true);
+                    } else if (ev.data.type === 'CYBER_RESUME') {
+                        setPaused(false);
+                        try { window.focus(); } catch (e) {}
+                    } else if (ev.data.type === 'CYBER_FOCUS') {
+                        try { window.focus(); } catch (e) {}
+                    }
+                });
+            })();
+        </script>
+
+        <!-- Run the game code -->
+        <script type="text/javascript" src="Snake-Head/Snake Head.js?cachebust=104765603"></script>
+
+        <!-- Builtin injector for injecting runner path -->
+        
+
+        <script>window.onload = GameMaker_Init;</script>
+
+        <!-- Builtin injector for injecting google analytics code -->
+        
+
+        <!-- Custom BodyEnd code is injected here -->
+        
+    </body>
+
+    <!-- Custom PostBody code is injected here -->
+    
+</html>
